@@ -30,7 +30,7 @@
 <area shape="poly" id="edge10_Node000009_Node000007" title=" " alt="" coords="917,275,847,265,847,260,922,275"/>
 <area shape="rect" id="Node000011" href="$classlost_1_1Attitude.html#adc1b3ee1876cf2212603eaa902dce055" title="Get the quaternion representing the attitude, converting from whatever format is stored." alt="" coords="926,340,1134,367"/>
 <area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="1210,297,1183,308,1135,331,1099,342,1098,337,1133,326,1181,303,1204,298"/>
-<area shape="rect" id="Node000012" href="$classlost_1_1GeneratedPipelineInput.html#aa02072cd3c6de2b384fcc629d62be8be" title="Create a generated pipeline input." alt="" coords="657,315,863,360"/>
+<area shape="rect" id="Node000012" href="$classlost_1_1GeneratedPipelineInput.html#a28e3ce90240971f304b886edb5fe0d79" title="Create a generated pipeline input." alt="" coords="657,315,863,360"/>
 <area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="908,347,863,346,863,341,913,346"/>
 <area shape="rect" id="Node000013" href="$classlost_1_1Attitude.html#a1af3ee1daabfc256ec56554b260bdbee" title="Get the euler angles from the attitude, converting from whatever format is stored." alt="" coords="666,384,854,411"/>
 <area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="928,370,850,386,849,380,923,371"/>

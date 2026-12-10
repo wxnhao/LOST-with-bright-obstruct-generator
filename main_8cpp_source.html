@@ -575,156 +575,188 @@ $(function() {
 <div class="line"><a id="l00481" name="l00481"></a><span class="lineno">  481</span>                  <span class="stringliteral">&quot;If set, uses the current timestamp as a random seed. &quot;</span></div>
 <div class="line"><a id="l00482" name="l00482"></a><span class="lineno">  482</span>                  <span class="stringliteral">&quot;--generate-seed is ignored if time based seed is set.&quot;</span>)</div>
 <div class="line"><a id="l00483" name="l00483"></a><span class="lineno">  483</span>        -&gt;group(group);</div>
-<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>}</div>
-<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span> </div>
-<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span><span class="keyword">static</span> <span class="keywordtype">void</span> AddComparatorOptions(CLI::App* cmd, <a class="code hl_class" href="classlost_1_1PipelineOptions.html">PipelineOptions</a>&amp; opts) {</div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>    <span class="keyword">const</span> std::string group = <span class="stringliteral">&quot;COMPARATOR OPTIONS&quot;</span>;</div>
-<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>    <span class="keyword">auto</span> addOutput = [&amp;](<span class="keyword">const</span> std::string&amp; name, std::string&amp; variable, <span class="keyword">const</span> std::string&amp; desc) {</div>
-<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>        AddOutputPathOption(cmd, name, variable, desc)-&gt;group(group);</div>
-<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>    };</div>
-<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span> </div>
-<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>    addOutput(<span class="stringliteral">&quot;--plot-raw-input&quot;</span>,</div>
-<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>              opts.plotRawInput,</div>
-<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>              <span class="stringliteral">&quot;Argument is optional. Plots raw BW input image to PNG. Prints to path. Defaults to &quot;</span></div>
-<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>              <span class="stringliteral">&quot;stdout.&quot;</span>);</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    addOutput(<span class="stringliteral">&quot;--plot-input&quot;</span>,</div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>              opts.plotInput,</div>
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>              <span class="stringliteral">&quot;Argument is optional. Plots annotated input image to PNG. Prints to path. Defaults &quot;</span></div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>              <span class="stringliteral">&quot;to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    addOutput(<span class="stringliteral">&quot;--plot-expected&quot;</span>,</div>
-<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>              opts.plotExpected,</div>
-<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>              <span class="stringliteral">&quot;Argument is optional. Plots annotated \&quot;expected\&quot; image to PNG. The difference &quot;</span></div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>              <span class="stringliteral">&quot;between \&quot;expected\&quot; and \&quot;input\&quot; is that \&quot;input\&quot; is what&#39;s passed to the actual &quot;</span></div>
-<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>              <span class="stringliteral">&quot;algorithms, while \&quot;expected\&quot; is compared against the actual output of the &quot;</span></div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>              <span class="stringliteral">&quot;algorithms for evaluation purposes.&quot;</span>);</div>
-<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>    addOutput(<span class="stringliteral">&quot;--plot-output&quot;</span>,</div>
-<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>              opts.plotOutput,</div>
-<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>              <span class="stringliteral">&quot;Argument is optional. Plot output to PNG. Prints to path. Defaults to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    addOutput(<span class="stringliteral">&quot;--plot-centroid-indices&quot;</span>,</div>
-<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>              opts.plotCentroidIndices,</div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>              <span class="stringliteral">&quot;Mainly for debugging. Argument is optional. Plot output to PNG, but instead of &quot;</span></div>
-<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>              <span class="stringliteral">&quot;labeling the stars with the catalog star they were identified as, labels them with &quot;</span></div>
-<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>              <span class="stringliteral">&quot;their centroid index.\n&quot;</span></div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>              <span class="stringliteral">&quot;If a centroid algo was provided, prints those indices. Otherwise, prints the &quot;</span></div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>              <span class="stringliteral">&quot;\&quot;input centroid\&quot; indices, which is whatever would be passed to the star-id algo &quot;</span></div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>              <span class="stringliteral">&quot;(so for generated images, after perturbations and magnitude cutoff is applied).&quot;</span>);</div>
-<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>    addOutput(<span class="stringliteral">&quot;--print-actual-centroids&quot;</span>,</div>
-<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>              opts.printActualCentroids,</div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>              <span class="stringliteral">&quot;Argument is optional. Print list of centroids in the pipeline output to path. If &quot;</span></div>
-<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>              <span class="stringliteral">&quot;star identification was also performed, print which catalog star each centroid was &quot;</span></div>
-<div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>              <span class="stringliteral">&quot;identified as. If input is from a generated image, also print the expected id for &quot;</span></div>
-<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>              <span class="stringliteral">&quot;each centroid (note that there can sometimes be multiple acceptable star-ids for a &quot;</span></div>
-<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>              <span class="stringliteral">&quot;star, if it&#39;s within the centroid comparison threshold of multiple catalog stars. &quot;</span></div>
-<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>              <span class="stringliteral">&quot;Usually setting --min-separation sufficiently high prevents this). Defaults to &quot;</span></div>
-<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>              <span class="stringliteral">&quot;stdout.&quot;</span>);</div>
-<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    addOutput(<span class="stringliteral">&quot;--print-input-centroids&quot;</span>,</div>
-<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>              opts.printInputCentroids,</div>
-<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>              <span class="stringliteral">&quot;Argument is optional. Print list of centroids in the pipeline input to path. This &quot;</span></div>
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>              <span class="stringliteral">&quot;only works for generated images. Prints whatever centroids would normally be sent &quot;</span></div>
-<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>              <span class="stringliteral">&quot;to the star-id algorithm if provided in the pipeline. Also prints star-ids, but &quot;</span></div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>              <span class="stringliteral">&quot;don&#39;t rely on them, because if the input centroids were perturbed the generated &quot;</span></div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>              <span class="stringliteral">&quot;star-id may not actually be the closest catalog star anymore! Defaults to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>    addOutput(<span class="stringliteral">&quot;--print-expected-centroids&quot;</span>,</div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>              opts.printExpectedCentroids,</div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>              <span class="stringliteral">&quot;Argument is optional. Print list of \&quot;expected\&quot; centroids from the pipeline input &quot;</span></div>
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>              <span class="stringliteral">&quot;to path. The \&quot;expected\&quot; centroids are all centroids used to generate the real &quot;</span></div>
-<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>              <span class="stringliteral">&quot;image, including false stars and stars below the cutoff magnitude. Also prints out &quot;</span></div>
-<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>              <span class="stringliteral">&quot;expected star identifications for those stars. This only works for generated &quot;</span></div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>              <span class="stringliteral">&quot;images. Generally you should use --print-actual-centroids instead, and use &quot;</span></div>
-<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>              <span class="stringliteral">&quot;--compare-centroids if you need to compare actual and expected centroids.&quot;</span>);</div>
-<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    addOutput(<span class="stringliteral">&quot;--print-attitude&quot;</span>,</div>
-<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>              opts.printAttitude,</div>
-<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>              <span class="stringliteral">&quot;Argument is optional. Print the determined right ascension, declination, and roll &quot;</span></div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>              <span class="stringliteral">&quot;to path. TODO: Option to print as quaternion. Defaults to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>    addOutput(<span class="stringliteral">&quot;--print-expected-attitude&quot;</span>,</div>
-<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>              opts.printExpectedAttitude,</div>
-<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>              <span class="stringliteral">&quot;Argument is optional. Print the expected right ascension, declination, and roll to &quot;</span></div>
-<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>              <span class="stringliteral">&quot;path. Only works for generated images. Defaults to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>    addOutput(<span class="stringliteral">&quot;--print-speed&quot;</span>,</div>
-<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>              opts.printSpeed,</div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>              <span class="stringliteral">&quot;Print the average, min, max, and upper 95th percentile of how long each stage of &quot;</span></div>
-<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>              <span class="stringliteral">&quot;the pipeline took to run.&quot;</span>);</div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>    addOutput(</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>        <span class="stringliteral">&quot;--compare-centroids&quot;</span>,</div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>        opts.compareCentroids,</div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>        <span class="stringliteral">&quot;Argument is optional. Compare expected to actual centroids. Prints to path. Defaults &quot;</span></div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>        <span class="stringliteral">&quot;to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    addOutput(<span class="stringliteral">&quot;--compare-star-ids&quot;</span>,</div>
-<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>              opts.compareStarIds,</div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>              <span class="stringliteral">&quot;Argument is optional. Compare expected to actual star identifiers. Prints to path. &quot;</span></div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>              <span class="stringliteral">&quot;Defaults to stdout. In the output, starid_num_correct, starid_num_incorrect, and &quot;</span></div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>              <span class="stringliteral">&quot;starid_num_total count the number of individual stars identified in an image. The &quot;</span></div>
-<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>              <span class="stringliteral">&quot;starid_num_images_correct and starid_num_images_incorrect outputs are more &quot;</span></div>
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>              <span class="stringliteral">&quot;aggregated: starid_num_images_correct records the number of images where at least &quot;</span></div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>              <span class="stringliteral">&quot;two stars were correctly id&#39;d and no stars were incorrectly id&#39;d, while &quot;</span></div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>              <span class="stringliteral">&quot;starid_num_images_incorrect records the number of images with at least one &quot;</span></div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>              <span class="stringliteral">&quot;incorrectly id&#39;d star (used when generating more than 1 image at a time, eg for &quot;</span></div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>              <span class="stringliteral">&quot;evaluation).&quot;</span>);</div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>    addOutput(<span class="stringliteral">&quot;--compare-attitudes&quot;</span>,</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>              opts.compareAttitudes,</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>              <span class="stringliteral">&quot;Argument is optional. Compare expected to actual attitude. Prints to path. Defaults &quot;</span></div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>              <span class="stringliteral">&quot;to stdout.&quot;</span>);</div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span> </div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--centroid-compare-threshold&quot;</span>,</div>
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>                    opts.centroidCompareThreshold,</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>                    <span class="stringliteral">&quot;Sets the threshold (in pixels) to consider two centroids equal (cf &quot;</span></div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>                    <span class="stringliteral">&quot;--compare-centroids).&quot;</span>)</div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>        -&gt;check(CLI::NonNegativeNumber)</div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>        -&gt;group(group);</div>
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--attitude-compare-threshold&quot;</span>,</div>
-<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>                    opts.attitudeCompareThreshold,</div>
-<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>                    <span class="stringliteral">&quot;Sets the threshold (in degrees) to consider two attitudes equal (cf &quot;</span></div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>                    <span class="stringliteral">&quot;--compare-attitudes).&quot;</span>)</div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>        -&gt;check(CLI::NonNegativeNumber)</div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>        -&gt;group(group);</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>}</div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span> </div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span><span class="keyword">static</span> <span class="keywordtype">void</span> AddPipelineOptions(CLI::App* cmd, <a class="code hl_class" href="classlost_1_1PipelineOptions.html">PipelineOptions</a>&amp; opts) {</div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>    CLI::Option* png = AddCameraOptions(cmd, opts);</div>
-<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    AddCentroidOptions(cmd, opts);</div>
-<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>    AddStarIdOptions(cmd, opts);</div>
-<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>    AddAttitudeOptions(cmd, opts);</div>
-<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>    AddImageGenerationOptions(cmd, opts, png);</div>
-<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>    AddComparatorOptions(cmd, opts);</div>
-<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>}</div>
-<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span> </div>
-<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span><span class="keyword">static</span> <span class="keywordtype">int</span> LostMain(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>** argv) {</div>
-<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>    CLI::App app{<span class="stringliteral">&quot;LOST: Open-source Star Tracker&quot;</span>};</div>
-<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>    argv = app.ensure_utf8(argv);</div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>    app.require_subcommand(0, 1);</div>
-<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>    app.option_defaults()-&gt;always_capture_default();</div>
-<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span> </div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>    <a class="code hl_class" href="classlost_1_1DatabaseOptions.html">DatabaseOptions</a> dbOptions;</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>    CLI::App* dbCmd = app.add_subcommand(<span class="stringliteral">&quot;database&quot;</span>, <span class="stringliteral">&quot;Build a star database&quot;</span>);</div>
-<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>    AddDatabaseOptions(dbCmd, dbOptions);</div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span> </div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>    <a class="code hl_class" href="classlost_1_1PipelineOptions.html">PipelineOptions</a> pipelineOptions;</div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>    CLI::App* pipelineCmd = app.add_subcommand(<span class="stringliteral">&quot;pipeline&quot;</span>, <span class="stringliteral">&quot;Run a star-tracking pipeline&quot;</span>);</div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>    AddPipelineOptions(pipelineCmd, pipelineOptions);</div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span> </div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>    CLI11_PARSE(app, argc, argv);</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span> </div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>    <span class="keywordflow">if</span> (app.got_subcommand(pipelineCmd)) {</div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        PipelineRun(pipelineOptions);</div>
-<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (app.got_subcommand(dbCmd)) {</div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        DatabaseBuild(dbOptions);</div>
-<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        std::cout &lt;&lt; app.help() &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>    }</div>
-<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span> </div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>}</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span> </div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>}  <span class="comment">// namespace lost</span></div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span> </div>
-<div class="foldopen" id="foldopen00626" data-start="{" data-end="}">
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno"><a class="line" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">  626</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>** argv) {</div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>    <span class="keywordflow">return</span> lost::LostMain(argc, argv);</div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>}</div>
+<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--generate-obstruct&quot;</span>,</div>
+<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>                    opts.generateO,</div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>                    <span class="stringliteral">&quot;Number of bright obstructions to generate. Defaults to 0.&quot;</span>)</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>        -&gt;check(CLI::NonNegativeNumber)</div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span> </div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--generate-obstruct-size,--generate-obstructSize&quot;</span>,</div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>                    opts.generateO_size,</div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>                    <span class="stringliteral">&quot;Obstruction Gaussian spread multiplier. Defaults to 1.&quot;</span>)</div>
+<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>        -&gt;check(CLI::PositiveNumber)</div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span> </div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    cmd-&gt;add_flag(<span class="stringliteral">&quot;--generate-obstruct-random-size,--generate-obstructRandomSize&quot;</span>,</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>                    opts.generateO_randomSize,</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>                    <span class="stringliteral">&quot;Randomize obstruction size boolean.&quot;</span>)</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span> </div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--generate-obstruct-brightness,--generate-obstructBrightness&quot;</span>,</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>                    opts.generateO_brightness,</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>                    <span class="stringliteral">&quot;Obstruction brightness parameter. Defaults to 1.&quot;</span>)</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>        -&gt;check(CLI::PositiveNumber)</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span> </div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    cmd-&gt;add_flag(<span class="stringliteral">&quot;--generate-obstruct-random-brightness,--generate-obstructRandomBrightness&quot;</span>,</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>                opts.generateO_randomBrightness,</div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>                <span class="stringliteral">&quot;Randomize obstruction brightness.&quot;</span>)</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span> </div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>    cmd-&gt;add_flag(<span class="stringliteral">&quot;--generate-obstruct-in-frame,--generate-obstructInFrame&quot;</span>,</div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>                opts.generateO_inFrame,</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>                <span class="stringliteral">&quot;Gurantees all obstructions are in frame of the image (at least any part of their radius)&quot;</span>)</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>}</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span> </div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span><span class="keyword">static</span> <span class="keywordtype">void</span> AddComparatorOptions(CLI::App* cmd, <a class="code hl_class" href="classlost_1_1PipelineOptions.html">PipelineOptions</a>&amp; opts) {</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>    <span class="keyword">const</span> std::string group = <span class="stringliteral">&quot;COMPARATOR OPTIONS&quot;</span>;</div>
+<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>    <span class="keyword">auto</span> addOutput = [&amp;](<span class="keyword">const</span> std::string&amp; name, std::string&amp; variable, <span class="keyword">const</span> std::string&amp; desc) {</div>
+<div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>        AddOutputPathOption(cmd, name, variable, desc)-&gt;group(group);</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>    };</div>
+<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span> </div>
+<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>    addOutput(<span class="stringliteral">&quot;--plot-raw-input&quot;</span>,</div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>              opts.plotRawInput,</div>
+<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>              <span class="stringliteral">&quot;Argument is optional. Plots raw BW input image to PNG. Prints to path. Defaults to &quot;</span></div>
+<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>              <span class="stringliteral">&quot;stdout.&quot;</span>);</div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>    addOutput(<span class="stringliteral">&quot;--plot-input&quot;</span>,</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>              opts.plotInput,</div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>              <span class="stringliteral">&quot;Argument is optional. Plots annotated input image to PNG. Prints to path. Defaults &quot;</span></div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>              <span class="stringliteral">&quot;to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>    addOutput(<span class="stringliteral">&quot;--plot-expected&quot;</span>,</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>              opts.plotExpected,</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>              <span class="stringliteral">&quot;Argument is optional. Plots annotated \&quot;expected\&quot; image to PNG. The difference &quot;</span></div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>              <span class="stringliteral">&quot;between \&quot;expected\&quot; and \&quot;input\&quot; is that \&quot;input\&quot; is what&#39;s passed to the actual &quot;</span></div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>              <span class="stringliteral">&quot;algorithms, while \&quot;expected\&quot; is compared against the actual output of the &quot;</span></div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>              <span class="stringliteral">&quot;algorithms for evaluation purposes.&quot;</span>);</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>    addOutput(<span class="stringliteral">&quot;--plot-output&quot;</span>,</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>              opts.plotOutput,</div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>              <span class="stringliteral">&quot;Argument is optional. Plot output to PNG. Prints to path. Defaults to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    addOutput(<span class="stringliteral">&quot;--plot-centroid-indices&quot;</span>,</div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>              opts.plotCentroidIndices,</div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>              <span class="stringliteral">&quot;Mainly for debugging. Argument is optional. Plot output to PNG, but instead of &quot;</span></div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>              <span class="stringliteral">&quot;labeling the stars with the catalog star they were identified as, labels them with &quot;</span></div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>              <span class="stringliteral">&quot;their centroid index.\n&quot;</span></div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>              <span class="stringliteral">&quot;If a centroid algo was provided, prints those indices. Otherwise, prints the &quot;</span></div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>              <span class="stringliteral">&quot;\&quot;input centroid\&quot; indices, which is whatever would be passed to the star-id algo &quot;</span></div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>              <span class="stringliteral">&quot;(so for generated images, after perturbations and magnitude cutoff is applied).&quot;</span>);</div>
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>    addOutput(<span class="stringliteral">&quot;--print-actual-centroids&quot;</span>,</div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>              opts.printActualCentroids,</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>              <span class="stringliteral">&quot;Argument is optional. Print list of centroids in the pipeline output to path. If &quot;</span></div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>              <span class="stringliteral">&quot;star identification was also performed, print which catalog star each centroid was &quot;</span></div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>              <span class="stringliteral">&quot;identified as. If input is from a generated image, also print the expected id for &quot;</span></div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>              <span class="stringliteral">&quot;each centroid (note that there can sometimes be multiple acceptable star-ids for a &quot;</span></div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>              <span class="stringliteral">&quot;star, if it&#39;s within the centroid comparison threshold of multiple catalog stars. &quot;</span></div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>              <span class="stringliteral">&quot;Usually setting --min-separation sufficiently high prevents this). Defaults to &quot;</span></div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>              <span class="stringliteral">&quot;stdout.&quot;</span>);</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    addOutput(<span class="stringliteral">&quot;--print-input-centroids&quot;</span>,</div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>              opts.printInputCentroids,</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>              <span class="stringliteral">&quot;Argument is optional. Print list of centroids in the pipeline input to path. This &quot;</span></div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>              <span class="stringliteral">&quot;only works for generated images. Prints whatever centroids would normally be sent &quot;</span></div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>              <span class="stringliteral">&quot;to the star-id algorithm if provided in the pipeline. Also prints star-ids, but &quot;</span></div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>              <span class="stringliteral">&quot;don&#39;t rely on them, because if the input centroids were perturbed the generated &quot;</span></div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>              <span class="stringliteral">&quot;star-id may not actually be the closest catalog star anymore! Defaults to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>    addOutput(<span class="stringliteral">&quot;--print-expected-centroids&quot;</span>,</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>              opts.printExpectedCentroids,</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>              <span class="stringliteral">&quot;Argument is optional. Print list of \&quot;expected\&quot; centroids from the pipeline input &quot;</span></div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>              <span class="stringliteral">&quot;to path. The \&quot;expected\&quot; centroids are all centroids used to generate the real &quot;</span></div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>              <span class="stringliteral">&quot;image, including false stars and stars below the cutoff magnitude. Also prints out &quot;</span></div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>              <span class="stringliteral">&quot;expected star identifications for those stars. This only works for generated &quot;</span></div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>              <span class="stringliteral">&quot;images. Generally you should use --print-actual-centroids instead, and use &quot;</span></div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>              <span class="stringliteral">&quot;--compare-centroids if you need to compare actual and expected centroids.&quot;</span>);</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    addOutput(<span class="stringliteral">&quot;--print-attitude&quot;</span>,</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>              opts.printAttitude,</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>              <span class="stringliteral">&quot;Argument is optional. Print the determined right ascension, declination, and roll &quot;</span></div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>              <span class="stringliteral">&quot;to path. TODO: Option to print as quaternion. Defaults to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>    addOutput(<span class="stringliteral">&quot;--print-expected-attitude&quot;</span>,</div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>              opts.printExpectedAttitude,</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>              <span class="stringliteral">&quot;Argument is optional. Print the expected right ascension, declination, and roll to &quot;</span></div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>              <span class="stringliteral">&quot;path. Only works for generated images. Defaults to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    addOutput(<span class="stringliteral">&quot;--print-speed&quot;</span>,</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>              opts.printSpeed,</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>              <span class="stringliteral">&quot;Print the average, min, max, and upper 95th percentile of how long each stage of &quot;</span></div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>              <span class="stringliteral">&quot;the pipeline took to run.&quot;</span>);</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>    addOutput(</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>        <span class="stringliteral">&quot;--compare-centroids&quot;</span>,</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>        opts.compareCentroids,</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>        <span class="stringliteral">&quot;Argument is optional. Compare expected to actual centroids. Prints to path. Defaults &quot;</span></div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>        <span class="stringliteral">&quot;to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    addOutput(<span class="stringliteral">&quot;--compare-star-ids&quot;</span>,</div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>              opts.compareStarIds,</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>              <span class="stringliteral">&quot;Argument is optional. Compare expected to actual star identifiers. Prints to path. &quot;</span></div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>              <span class="stringliteral">&quot;Defaults to stdout. In the output, starid_num_correct, starid_num_incorrect, and &quot;</span></div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>              <span class="stringliteral">&quot;starid_num_total count the number of individual stars identified in an image. The &quot;</span></div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>              <span class="stringliteral">&quot;starid_num_images_correct and starid_num_images_incorrect outputs are more &quot;</span></div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>              <span class="stringliteral">&quot;aggregated: starid_num_images_correct records the number of images where at least &quot;</span></div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>              <span class="stringliteral">&quot;two stars were correctly id&#39;d and no stars were incorrectly id&#39;d, while &quot;</span></div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>              <span class="stringliteral">&quot;starid_num_images_incorrect records the number of images with at least one &quot;</span></div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>              <span class="stringliteral">&quot;incorrectly id&#39;d star (used when generating more than 1 image at a time, eg for &quot;</span></div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>              <span class="stringliteral">&quot;evaluation).&quot;</span>);</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>    addOutput(<span class="stringliteral">&quot;--compare-attitudes&quot;</span>,</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>              opts.compareAttitudes,</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>              <span class="stringliteral">&quot;Argument is optional. Compare expected to actual attitude. Prints to path. Defaults &quot;</span></div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>              <span class="stringliteral">&quot;to stdout.&quot;</span>);</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span> </div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--centroid-compare-threshold&quot;</span>,</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>                    opts.centroidCompareThreshold,</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>                    <span class="stringliteral">&quot;Sets the threshold (in pixels) to consider two centroids equal (cf &quot;</span></div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>                    <span class="stringliteral">&quot;--compare-centroids).&quot;</span>)</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        -&gt;check(CLI::NonNegativeNumber)</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>    cmd-&gt;add_option(<span class="stringliteral">&quot;--attitude-compare-threshold&quot;</span>,</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>                    opts.attitudeCompareThreshold,</div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>                    <span class="stringliteral">&quot;Sets the threshold (in degrees) to consider two attitudes equal (cf &quot;</span></div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>                    <span class="stringliteral">&quot;--compare-attitudes).&quot;</span>)</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        -&gt;check(CLI::NonNegativeNumber)</div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        -&gt;group(group);</div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>}</div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span> </div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span><span class="keyword">static</span> <span class="keywordtype">void</span> AddPipelineOptions(CLI::App* cmd, <a class="code hl_class" href="classlost_1_1PipelineOptions.html">PipelineOptions</a>&amp; opts) {</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>    CLI::Option* png = AddCameraOptions(cmd, opts);</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>    AddCentroidOptions(cmd, opts);</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    AddStarIdOptions(cmd, opts);</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>    AddAttitudeOptions(cmd, opts);</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>    AddImageGenerationOptions(cmd, opts, png);</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>    AddComparatorOptions(cmd, opts);</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>}</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span> </div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span><span class="keyword">static</span> <span class="keywordtype">int</span> LostMain(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>** argv) {</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>    CLI::App app{<span class="stringliteral">&quot;LOST: Open-source Star Tracker&quot;</span>};</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>    argv = app.ensure_utf8(argv);</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>    app.require_subcommand(0, 1);</div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>    app.option_defaults()-&gt;always_capture_default();</div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span> </div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>    <a class="code hl_class" href="classlost_1_1DatabaseOptions.html">DatabaseOptions</a> dbOptions;</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>    CLI::App* dbCmd = app.add_subcommand(<span class="stringliteral">&quot;database&quot;</span>, <span class="stringliteral">&quot;Build a star database&quot;</span>);</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>    AddDatabaseOptions(dbCmd, dbOptions);</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span> </div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>    <a class="code hl_class" href="classlost_1_1PipelineOptions.html">PipelineOptions</a> pipelineOptions;</div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>    CLI::App* pipelineCmd = app.add_subcommand(<span class="stringliteral">&quot;pipeline&quot;</span>, <span class="stringliteral">&quot;Run a star-tracking pipeline&quot;</span>);</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>    AddPipelineOptions(pipelineCmd, pipelineOptions);</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span> </div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>    CLI11_PARSE(app, argc, argv);</div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span> </div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>    <span class="keywordflow">if</span> (app.got_subcommand(pipelineCmd)) {</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>        PipelineRun(pipelineOptions);</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (app.got_subcommand(dbCmd)) {</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>        DatabaseBuild(dbOptions);</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        std::cout &lt;&lt; app.help() &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>    }</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span> </div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>}</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span> </div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>}  <span class="comment">// namespace lost</span></div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span> </div>
+<div class="foldopen" id="foldopen00658" data-start="{" data-end="}">
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno"><a class="line" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">  658</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>** argv) {</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>    <span class="keywordflow">return</span> lost::LostMain(argc, argv);</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>}</div>
 </div>
-<div class="ttc" id="aclasslost_1_1DatabaseOptions_html"><div class="ttname"><a href="classlost_1_1DatabaseOptions.html">lost::DatabaseOptions</a></div><div class="ttdoc">Command line options when using the database command.</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00346">io.hpp:346</a></div></div>
+<div class="ttc" id="aclasslost_1_1DatabaseOptions_html"><div class="ttname"><a href="classlost_1_1DatabaseOptions.html">lost::DatabaseOptions</a></div><div class="ttdoc">Command line options when using the database command.</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00354">io.hpp:354</a></div></div>
 <div class="ttc" id="aclasslost_1_1PipelineOptions_html"><div class="ttname"><a href="classlost_1_1PipelineOptions.html">lost::PipelineOptions</a></div><div class="ttdoc">The command line options passed when running a pipeline.</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00075">io.hpp:75</a></div></div>
-<div class="ttc" id="aclasslost_1_1Pipeline_html"><div class="ttname"><a href="classlost_1_1Pipeline.html">lost::Pipeline</a></div><div class="ttdoc">A set of algorithms that describes all or part of the star-tracking &quot;pipeline&quot;.</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00293">io.hpp:293</a></div></div>
+<div class="ttc" id="aclasslost_1_1Pipeline_html"><div class="ttname"><a href="classlost_1_1Pipeline.html">lost::Pipeline</a></div><div class="ttdoc">A set of algorithms that describes all or part of the star-tracking &quot;pipeline&quot;.</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00301">io.hpp:301</a></div></div>
 <div class="ttc" id="aclasslost_1_1SerializeContext_html"><div class="ttname"><a href="classlost_1_1SerializeContext.html">lost::SerializeContext</a></div><div class="ttdef"><b>Definition</b> <a href="serialize-helpers_8hpp_source.html#l00030">serialize-helpers.hpp:30</a></div></div>
 <div class="ttc" id="aclasslost_1_1UserSpecifiedOutputStream_html"><div class="ttname"><a href="classlost_1_1UserSpecifiedOutputStream.html">lost::UserSpecifiedOutputStream</a></div><div class="ttdoc">An output stream which might be a file or stdout.</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00029">io.hpp:29</a></div></div>
 <div class="ttc" id="adatabases_8hpp_html"><div class="ttname"><a href="databases_8hpp.html">databases.hpp</a></div></div>
@@ -732,19 +764,19 @@ $(function() {
 <div class="ttc" id="adecimal_8hpp_html"><div class="ttname"><a href="decimal_8hpp.html">decimal.hpp</a></div></div>
 <div class="ttc" id="adecimal_8hpp_html_a0450d7258362349ee7654cefb54aaf57"><div class="ttname"><a href="decimal_8hpp.html#a0450d7258362349ee7654cefb54aaf57">decimal</a></div><div class="ttdeci">double decimal</div><div class="ttdef"><b>Definition</b> <a href="decimal_8hpp_source.html#l00008">decimal.hpp:8</a></div></div>
 <div class="ttc" id="aio_8hpp_html"><div class="ttname"><a href="io_8hpp.html">io.hpp</a></div></div>
-<div class="ttc" id="amain_8cpp_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdef"><b>Definition</b> <a href="#l00626">main.cpp:626</a></div></div>
+<div class="ttc" id="amain_8cpp_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdef"><b>Definition</b> <a href="#l00658">main.cpp:658</a></div></div>
 <div class="ttc" id="anamespacelost_html"><div class="ttname"><a href="namespacelost.html">lost</a></div><div class="ttdoc">LOST starting point.</div><div class="ttdef"><b>Definition</b> <a href="attitude-estimators_8cpp_source.html#l00008">attitude-estimators.cpp:8</a></div></div>
-<div class="ttc" id="anamespacelost_html_a41f5bb669129790c12bd70e1d641441f"><div class="ttname"><a href="namespacelost.html#a41f5bb669129790c12bd70e1d641441f">lost::CatalogRead</a></div><div class="ttdeci">const Catalog &amp; CatalogRead()</div><div class="ttdoc">Read and parse the full catalog from disk. If called multiple times, will re-use the first result.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00096">io.cpp:96</a></div></div>
+<div class="ttc" id="anamespacelost_html_a41f5bb669129790c12bd70e1d641441f"><div class="ttname"><a href="namespacelost.html#a41f5bb669129790c12bd70e1d641441f">lost::CatalogRead</a></div><div class="ttdeci">const Catalog &amp; CatalogRead()</div><div class="ttdoc">Read and parse the full catalog from disk. If called multiple times, will re-use the first result.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00097">io.cpp:97</a></div></div>
 <div class="ttc" id="anamespacelost_html_a543c802e0faa7d19b8bfb148573309fe"><div class="ttname"><a href="namespacelost.html#a543c802e0faa7d19b8bfb148573309fe">lost::DegToRad</a></div><div class="ttdeci">decimal DegToRad(decimal deg)</div><div class="ttdef"><b>Definition</b> <a href="attitude-utils_8cpp_source.html#l00156">attitude-utils.cpp:156</a></div></div>
 <div class="ttc" id="anamespacelost_html_a5bf45e706aaa546ec4b7dd356d9cce3b"><div class="ttname"><a href="namespacelost.html#a5bf45e706aaa546ec4b7dd356d9cce3b">lost::MultiDatabaseDescriptor</a></div><div class="ttdeci">std::vector&lt; MultiDatabaseEntry &gt; MultiDatabaseDescriptor</div><div class="ttdef"><b>Definition</b> <a href="databases_8hpp_source.html#l00187">databases.hpp:187</a></div></div>
 <div class="ttc" id="anamespacelost_html_a8b35fcb65dc5437a60a4740e8f9b7940"><div class="ttname"><a href="namespacelost.html#a8b35fcb65dc5437a60a4740e8f9b7940">lost::NarrowCatalog</a></div><div class="ttdeci">Catalog NarrowCatalog(const Catalog &amp;catalog, decimal maxMagnitude, int maxStars, decimal minSeparation)</div><div class="ttdoc">Remove unwanted stars from an unfiltered catalog.</div><div class="ttdef"><b>Definition</b> <a href="star-utils_8cpp_source.html#l00021">star-utils.cpp:21</a></div></div>
-<div class="ttc" id="anamespacelost_html_ac0ac19dd0e9f2f1ce471617d9c837949"><div class="ttname"><a href="namespacelost.html#ac0ac19dd0e9f2f1ce471617d9c837949">lost::GenerateDatabases</a></div><div class="ttdeci">MultiDatabaseDescriptor GenerateDatabases(const Catalog &amp;catalog, const DatabaseOptions &amp;values)</div><div class="ttdoc">Appropriately create descriptors for all requested databases according to command-line options.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00270">io.cpp:270</a></div></div>
-<div class="ttc" id="anamespacelost_html_aca0350641c0c62bbf6ff900634e92b8e"><div class="ttname"><a href="namespacelost.html#aca0350641c0c62bbf6ff900634e92b8e">lost::serFromDbValues</a></div><div class="ttdeci">SerializeContext serFromDbValues(const DatabaseOptions &amp;values)</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00266">io.cpp:266</a></div></div>
-<div class="ttc" id="anamespacelost_html_acbd12c57a0797b6b786ebfc87aae0c84"><div class="ttname"><a href="namespacelost.html#acbd12c57a0797b6b786ebfc87aae0c84">lost::PipelineInputList</a></div><div class="ttdeci">std::vector&lt; std::unique_ptr&lt; PipelineInput &gt; &gt; PipelineInputList</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00222">io.hpp:222</a></div></div>
-<div class="ttc" id="anamespacelost_html_ad01d904e4a6bf5aed4a1b8f97f1416c5"><div class="ttname"><a href="namespacelost.html#ad01d904e4a6bf5aed4a1b8f97f1416c5">lost::GetPipelineInput</a></div><div class="ttdeci">PipelineInputList GetPipelineInput(const PipelineOptions &amp;values)</div><div class="ttdoc">Come up with a list of pipeline inputs based on command line options.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00858">io.cpp:858</a></div></div>
+<div class="ttc" id="anamespacelost_html_ac0ac19dd0e9f2f1ce471617d9c837949"><div class="ttname"><a href="namespacelost.html#ac0ac19dd0e9f2f1ce471617d9c837949">lost::GenerateDatabases</a></div><div class="ttdeci">MultiDatabaseDescriptor GenerateDatabases(const Catalog &amp;catalog, const DatabaseOptions &amp;values)</div><div class="ttdoc">Appropriately create descriptors for all requested databases according to command-line options.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00271">io.cpp:271</a></div></div>
+<div class="ttc" id="anamespacelost_html_aca0350641c0c62bbf6ff900634e92b8e"><div class="ttname"><a href="namespacelost.html#aca0350641c0c62bbf6ff900634e92b8e">lost::serFromDbValues</a></div><div class="ttdeci">SerializeContext serFromDbValues(const DatabaseOptions &amp;values)</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00267">io.cpp:267</a></div></div>
+<div class="ttc" id="anamespacelost_html_acbd12c57a0797b6b786ebfc87aae0c84"><div class="ttname"><a href="namespacelost.html#acbd12c57a0797b6b786ebfc87aae0c84">lost::PipelineInputList</a></div><div class="ttdeci">std::vector&lt; std::unique_ptr&lt; PipelineInput &gt; &gt; PipelineInputList</div><div class="ttdef"><b>Definition</b> <a href="io_8hpp_source.html#l00230">io.hpp:230</a></div></div>
+<div class="ttc" id="anamespacelost_html_ad01d904e4a6bf5aed4a1b8f97f1416c5"><div class="ttname"><a href="namespacelost.html#ad01d904e4a6bf5aed4a1b8f97f1416c5">lost::GetPipelineInput</a></div><div class="ttdeci">PipelineInputList GetPipelineInput(const PipelineOptions &amp;values)</div><div class="ttdoc">Come up with a list of pipeline inputs based on command line options.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l01021">io.cpp:1021</a></div></div>
 <div class="ttc" id="anamespacelost_html_ad14088462298249d31b2c396c3be86f9"><div class="ttname"><a href="namespacelost.html#ad14088462298249d31b2c396c3be86f9">lost::SerializeMultiDatabase</a></div><div class="ttdeci">void SerializeMultiDatabase(SerializeContext *ser, const MultiDatabaseDescriptor &amp;dbs, uint32_t flags)</div><div class="ttdef"><b>Definition</b> <a href="databases_8cpp_source.html#l00521">databases.cpp:521</a></div></div>
-<div class="ttc" id="anamespacelost_html_ad2caa7f022ed5c5dba03ab479414dafc"><div class="ttname"><a href="namespacelost.html#ad2caa7f022ed5c5dba03ab479414dafc">lost::PipelineComparison</a></div><div class="ttdeci">void PipelineComparison(const PipelineInputList &amp;expected, const std::vector&lt; PipelineOutput &gt; &amp;actual, const PipelineOptions &amp;values)</div><div class="ttdoc">Print or otherwise analyze the results of (perhaps multiple) runs of a star tracking pipeline.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l01770">io.cpp:1770</a></div></div>
-<div class="ttc" id="anamespacelost_html_ad4bb00e632a9200a8e42f620e460dd60"><div class="ttname"><a href="namespacelost.html#ad4bb00e632a9200a8e42f620e460dd60">lost::SetPipeline</a></div><div class="ttdeci">Pipeline SetPipeline(const PipelineOptions &amp;values)</div><div class="ttdoc">Create a pipeline from command line options.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l00894">io.cpp:894</a></div></div>
+<div class="ttc" id="anamespacelost_html_ad2caa7f022ed5c5dba03ab479414dafc"><div class="ttname"><a href="namespacelost.html#ad2caa7f022ed5c5dba03ab479414dafc">lost::PipelineComparison</a></div><div class="ttdeci">void PipelineComparison(const PipelineInputList &amp;expected, const std::vector&lt; PipelineOutput &gt; &amp;actual, const PipelineOptions &amp;values)</div><div class="ttdoc">Print or otherwise analyze the results of (perhaps multiple) runs of a star tracking pipeline.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l01933">io.cpp:1933</a></div></div>
+<div class="ttc" id="anamespacelost_html_ad4bb00e632a9200a8e42f620e460dd60"><div class="ttname"><a href="namespacelost.html#ad4bb00e632a9200a8e42f620e460dd60">lost::SetPipeline</a></div><div class="ttdeci">Pipeline SetPipeline(const PipelineOptions &amp;values)</div><div class="ttdoc">Create a pipeline from command line options.</div><div class="ttdef"><b>Definition</b> <a href="io_8cpp_source.html#l01057">io.cpp:1057</a></div></div>
 <div class="ttc" id="anamespacelost_html_aef1a1d4dd4620ebdc2197877569a44f6"><div class="ttname"><a href="namespacelost.html#aef1a1d4dd4620ebdc2197877569a44f6">lost::Catalog</a></div><div class="ttdeci">std::vector&lt; CatalogStar &gt; Catalog</div><div class="ttdef"><b>Definition</b> <a href="star-utils_8hpp_source.html#l00098">star-utils.hpp:98</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

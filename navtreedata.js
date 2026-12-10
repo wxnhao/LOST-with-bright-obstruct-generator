@@ -65,8 +65,8 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "classlost_1_1KVectorIndex.html#a6f3c702412e3a12501bfabb5d7936b05",
-"classlost_1_1PyramidStarIdAlgorithm.html",
-"hierarchy.html"
+"classlost_1_1PngPipelineInput.html",
+"functions_u.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
